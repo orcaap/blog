@@ -1,5 +1,5 @@
-# When publishing, GitHub Pages replaces this with the blog's full address.
-baseURL = "https://orcaap.github.io/blog"
+# The blog's public address. Change it if the repository name or domain changes.
+baseURL = "https://orcaap.github.io/blog/"
 title = "6F 72 63 61"
 locale = "en"
 contentDir = "articles"
