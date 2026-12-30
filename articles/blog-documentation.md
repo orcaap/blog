@@ -1,7 +1,7 @@
 +++
 title = 'Blog Documentation'
 date = 2026-12-30T23:02:47+01:00
-draft = false
+draft = true
 description = 'How this blog works and how to use it.'
 +++
 
