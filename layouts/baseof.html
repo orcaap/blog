@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+{{ with .Description }}<meta name="description" content="{{ . }}">{{ end }}
+<link rel="icon" href="data:,">
+{{ with site.Home.OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .RelPermalink }}">{{ end }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Iosevka+Charon+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap">
+{{ with resources.Get "style.css" | minify }}<style>{{ .Content | safeCSS }}</style>{{ end }}
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+</head>
+<body>
+<header>
+<a class="site" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+<nav>
+{{ with site.Home.OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">RSS</a>{{ end }}
+<button id="theme" type="button" hidden></button>
+</nav>
+</header>
+<main>
+{{ block "main" . }}{{ end }}
+</main>
+<script>
+(function () {
+  var root = document.documentElement, button = document.getElementById("theme");
+  function label() { button.textContent = root.dataset.theme === "light" ? "Dark" : "Light"; }
+  button.setAttribute("aria-label", "Switch color theme");
+  button.onclick = function () {
+    var light = root.dataset.theme !== "light";
+    if (light) root.dataset.theme = "light"; else delete root.dataset.theme;
+    try { localStorage.setItem("theme", light ? "light" : "dark"); } catch (e) {}
+    label();
+  };
+  label();
+  button.hidden = false;
+})();
+</script>
+</body>
+</html>

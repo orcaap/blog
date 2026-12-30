@@ -1,0 +1,101 @@
+:root {
+  color-scheme: dark;
+  --bg: #1f1b16;
+  --text: #e8dfcd;
+  --muted: #ab9f8a;
+  --link: #e0a96d;
+  --line: #3b342a;
+  --code: #2a251e;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5eedc;
+  --text: #332b20;
+  --muted: #6b5f4c;
+  --link: #8a4316;
+  --line: #d9cdb2;
+  --code: #ebe1c9;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem;
+  background: var(--bg);
+  color: var(--text);
+  font: 1.125rem/1.65 "Iosevka Charon Mono", ui-monospace, monospace;
+  overflow-wrap: break-word;
+}
+
+a { color: var(--link); text-underline-offset: .15em; }
+h1, h2, h3 { line-height: 1.25; }
+h1 { margin: 0 0 .25rem; }
+time { color: var(--muted); font-size: .9rem; }
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3rem;
+}
+
+.site {
+  color: var(--text);
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+
+button {
+  padding: .25rem .75rem;
+  border: 1px solid var(--muted);
+  border-radius: .25rem;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: .9rem;
+  cursor: pointer;
+}
+
+nav { display: flex; align-items: center; gap: 1rem; }
+nav a { font-size: .9rem; }
+
+.posts { margin: 0; padding: 0; list-style: none; }
+
+.posts li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: .5rem 0;
+}
+
+.posts a { min-width: 0; }
+.posts time { white-space: nowrap; }
+
+img { max-width: 100%; height: auto; }
+code, pre { font-family: inherit; }
+code { padding: .1em .3em; background: var(--code); font-size: .95em; }
+pre { padding: 1rem; background: var(--code); overflow-x: auto; }
+pre code { padding: 0; }
+table { display: block; overflow-x: auto; }
+th, td { padding: .3rem .75rem .3rem 0; text-align: left; }
+hr { border: 0; border-top: 1px solid var(--line); }
+
+blockquote {
+  margin-inline: 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--line);
+  color: var(--muted);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  font-weight: 400;
+}

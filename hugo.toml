@@ -1,0 +1,13 @@
+# Change this to the real address once you pick a host; RSS links depend on it.
+baseURL = "https://example.org/"
+title = "6F 72 63 61"
+locale = "en"
+contentDir = "articles"
+
+disableKinds = ["section", "taxonomy", "term"]
+
+[outputs]
+home = ["html", "rss"]
+
+[markup.highlight]
+codeFences = false
