@@ -32,9 +32,10 @@ jobs:
           mkdir "$RUNNER_TEMP/hugo"
           tar -xzf "$RUNNER_TEMP/hugo.tar.gz" -C "$RUNNER_TEMP/hugo" hugo
           echo "$RUNNER_TEMP/hugo" >> "$GITHUB_PATH"
+      - id: pages
+        uses: actions/configure-pages@v6
       - name: Build
-        run: hugo --cleanDestinationDir
-      - uses: actions/configure-pages@v6
+        run: hugo --cleanDestinationDir --baseURL "${{ steps.pages.outputs.base_url }}/"
       - uses: actions/upload-pages-artifact@v5
         with:
           path: public

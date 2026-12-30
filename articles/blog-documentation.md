@@ -24,7 +24,7 @@ Run all commands from the project folder:
 
 ```sh
 hugo new my-article.md   # create an article
-hugo server -D                 # preview at http://localhost:1313/blog/, drafts included
+hugo server -D                 # preview at http://localhost:1313, drafts included
 hugo --cleanDestinationDir     # build the finished site into public/
 ```
 
@@ -32,7 +32,7 @@ hugo --cleanDestinationDir     # build the finished site into public/
 
 - Home page listing all articles, newest first
 - Article pages and a "Page not found" page
-- RSS feed at `/blog/index.xml`, linked in the header of every page
+- RSS feed at `/index.xml`, linked in the header of every page
 - Drafts, which stay off the site until you publish them
 - Dark theme by default, with a button in the header for a paper-colored light theme
 - Iosevka monospace font, loaded from Google Fonts
@@ -91,7 +91,7 @@ text, not the full text of long articles.
 hugo new my-article.md
 ```
 
-The file name becomes the end of the address: `/blog/my-article/`. Use lowercase words joined by hyphens, and
+The file name becomes the address: `/my-article/`. Use lowercase words joined by hyphens, and
 don't rename the file after publishing, or existing links will break.
 
 The file starts with settings between `+++` lines. Write your text below them:
@@ -182,8 +182,9 @@ need to build or upload anything yourself. The **Actions** tab on GitHub shows p
 
 Drafts are not published, but in a public repository anyone can still read their files on GitHub.
 
-If you rename the repository or use your own domain, change `baseURL` in `hugo.toml` to the new address,
-ending with `/`. To use another host, set `baseURL`, run `hugo --cleanDestinationDir` and upload
+GitHub fills in the blog's full address when it publishes, including the `/blog/` part, so renaming the
+repository needs no change here. To use another host, set `baseURL` in `hugo.toml` to the real address,
+ending with `/`, run `hugo --cleanDestinationDir` and upload
 everything inside `public/`.
 
 ## Changing the blog
@@ -211,7 +212,7 @@ Every page in `articles/` appears in the article list and RSS. A separate page, 
 |---|---|
 | Article is missing | Check for `draft = true`, or a date in the future. Future articles appear only when the blog is published again after that date: push a change, or use **Run workflow** in the **Actions** tab; `hugo list future` shows them |
 | Deleted article is still there | Check that the deletion was pushed and that the workflow in the **Actions** tab finished |
-| Links or RSS go to the wrong address | Set `baseURL` in `hugo.toml` to the real address, then publish again |
+| Links or RSS go to the wrong address | On GitHub Pages, publish again. On another host, set `baseURL` in `hugo.toml` to the real address and rebuild |
 | Push doesn't publish | Check that **Source** in **Settings → Pages** is **GitHub Actions**, then look for errors in the **Actions** tab |
 | Links fail when opening `public/index.html` directly | Use `hugo server`; the pages need a web server |
 | Lines run together | Add an empty line between them, or end the first one with `\` |
