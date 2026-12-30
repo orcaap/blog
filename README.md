@@ -9,14 +9,13 @@ Requires Hugo (tested with 0.173.2).
 
 ```sh
 hugo new my-article.md   # create an article
-hugo server -D                 # preview at http://localhost:1313/blog/, drafts included
+hugo server -D                 # preview at http://localhost:1313, drafts included
 hugo --cleanDestinationDir     # build the site into public/
 ```
 
 New articles start as drafts. Set `draft = false` in the article to publish it with the next build.
 
-Pushing to `main` publishes the blog to https://orcaap.github.io/blog/ through GitHub Actions
-(`.github/workflows/pages.yml`).
+Before publishing the site, set `baseURL` in `hugo.toml` to its real address.
 
 ## Structure
 
@@ -26,7 +25,6 @@ Pushing to `main` publishes the blog to https://orcaap.github.io/blog/ through G
 | `layouts/` | Page templates |
 | `assets/style.css` | Colors and styling |
 | `hugo.toml` | Settings |
-| `.github/workflows/pages.yml` | Publishes to GitHub Pages |
 
 ## Documentation
 
