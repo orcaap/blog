@@ -24,7 +24,7 @@ Run all commands from the project folder:
 
 ```sh
 hugo new my-article.md   # create an article
-hugo server -D                 # preview at http://localhost:1313, drafts included
+hugo server -D                 # preview at http://localhost:1313/blog/, drafts included
 hugo --cleanDestinationDir     # build the finished site into public/
 ```
 
@@ -32,8 +32,8 @@ hugo --cleanDestinationDir     # build the finished site into public/
 
 - Home page listing all articles, newest first
 - Article pages and a "Page not found" page
-- RSS feed at `/index.xml`, linked in the header of every page
-- Drafts, which stay private until you publish them
+- RSS feed at `/blog/index.xml`, linked in the header of every page
+- Drafts, which stay off the site until you publish them
 - Dark theme by default, with a button in the header for a paper-colored light theme
 - Iosevka monospace font, loaded from Google Fonts
 - Layout that works on phones
@@ -63,6 +63,7 @@ Everything is built ahead of time. The web host only sends files, so no program 
 | `layouts/page.html` | Article page |
 | `layouts/404.html` | "Page not found" page |
 | `assets/style.css` | Colors, fonts and spacing |
+| `.github/workflows/pages.yml` | Builds and publishes the blog on GitHub |
 | `public/` | Generated site. Don't edit it: the next build overwrites it |
 
 `public/`, `resources/` and `.hugo_build.lock` are generated and listed in `.gitignore`.
@@ -90,7 +91,7 @@ text, not the full text of long articles.
 hugo new my-article.md
 ```
 
-The file name becomes the address: `/my-article/`. Use lowercase words joined by hyphens, and
+The file name becomes the end of the address: `/blog/my-article/`. Use lowercase words joined by hyphens, and
 don't rename the file after publishing, or existing links will break.
 
 The file starts with settings between `+++` lines. Write your text below them:
@@ -169,20 +170,21 @@ Images are published exactly as they are, so shrink large photos first.
 - **Edit:** change the file.
 - **Remove:** delete the file or folder.
 
-Then build and upload again. `hugo list drafts` shows unfinished articles.
+Then push the change to publish it. `hugo list drafts` shows unfinished articles.
 
 ## Publishing
 
-No host is set up yet. Any static host works, including GitHub Pages and Cloudflare Pages.
+The blog is hosted for free on GitHub Pages at https://orcaap.github.io/blog/. Pushing to the `main`
+branch starts `.github/workflows/pages.yml`, which builds the blog with Hugo and publishes it. You don't
+need to build or upload anything yourself. The **Actions** tab on GitHub shows progress and errors.
 
-1. Set `baseURL` in `hugo.toml` to the real address, ending with `/`. It is currently the placeholder
-   `https://example.org/`, which would make the RSS links wrong. If the blog is in a subfolder, include
-   it: `https://name.github.io/orca-blog/`.
-2. Run `hugo --cleanDestinationDir`. This option also removes leftovers of deleted articles.
-3. Upload everything inside `public/`.
+**One-time setup:** on GitHub, open **Settings → Pages** and set **Source** to **GitHub Actions**.
 
-Repeat steps 2 and 3 after each change. Don't upload what `hugo server` generates: it is for preview
-only.
+Drafts are not published, but in a public repository anyone can still read their files on GitHub.
+
+If you rename the repository or use your own domain, change `baseURL` in `hugo.toml` to the new address,
+ending with `/`. To use another host, set `baseURL`, run `hugo --cleanDestinationDir` and upload
+everything inside `public/`.
 
 ## Changing the blog
 
@@ -207,9 +209,10 @@ Every page in `articles/` appears in the article list and RSS. A separate page, 
 
 | Problem | Solution |
 |---|---|
-| Article is missing | Check for `draft = true`, or a date in the future. Hugo skips future articles until you build after that date; `hugo list future` shows them |
-| Deleted article is still there | Build with `hugo --cleanDestinationDir` and upload again, removing old files on the host |
-| RSS links go to `example.org` | Set `baseURL`, then build again |
+| Article is missing | Check for `draft = true`, or a date in the future. Future articles appear only when the blog is published again after that date: push a change, or use **Run workflow** in the **Actions** tab; `hugo list future` shows them |
+| Deleted article is still there | Check that the deletion was pushed and that the workflow in the **Actions** tab finished |
+| Links or RSS go to the wrong address | Set `baseURL` in `hugo.toml` to the real address, then publish again |
+| Push doesn't publish | Check that **Source** in **Settings → Pages** is **GitHub Actions**, then look for errors in the **Actions** tab |
 | Links fail when opening `public/index.html` directly | Use `hugo server`; the pages need a web server |
 | Lines run together | Add an empty line between them, or end the first one with `\` |
 | Font looks different | Google Fonts is blocked or unreachable, so the reader's own monospace font is used |
