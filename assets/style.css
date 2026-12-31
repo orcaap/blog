@@ -1,11 +1,11 @@
 :root {
   color-scheme: dark;
-  --bg: #1f1b16;
-  --text: #e8dfcd;
-  --muted: #ab9f8a;
-  --link: #e0a96d;
-  --line: #3b342a;
-  --code: #2a251e;
+  --bg: #011627;
+  --text: #d6deeb;
+  --muted: #89a4bb;
+  --link: #82aaff;
+  --line: #1d3b53;
+  --code: #0b2942;
 }
 
 :root[data-theme="light"] {
