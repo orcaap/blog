@@ -24,7 +24,7 @@ Run all commands from the project folder:
 
 ```sh
 hugo new my-article.md   # create an article
-hugo server -D                 # preview at http://localhost:1313, drafts included
+hugo server -D                 # preview at http://localhost:1313/blog/, drafts included
 hugo --cleanDestinationDir     # build the finished site into public/
 ```
 
@@ -176,9 +176,8 @@ Then build and upload again. `hugo list drafts` shows unfinished articles.
 
 No host is set up yet. Any static host works, including GitHub Pages and Cloudflare Pages.
 
-1. Set `baseURL` in `hugo.toml` to the real address, ending with `/`. It is currently the placeholder
-   `https://example.org/`, which would make the RSS links wrong. If the blog is in a subfolder, include
-   it: `https://name.github.io/orca-blog/`.
+1. Check that `baseURL` in `hugo.toml` is the blog's real address, ending with `/`. It is currently
+   `https://orcaap.github.io/blog/`. If the address changes, update it, or links and RSS will break.
 2. Run `hugo --cleanDestinationDir`. This option also removes leftovers of deleted articles.
 3. Upload everything inside `public/`.
 
@@ -210,7 +209,7 @@ Every page in `articles/` appears in the article list and RSS. A separate page, 
 |---|---|
 | Article is missing | Check for `draft = true`, or a date in the future. Hugo skips future articles until you build after that date; `hugo list future` shows them |
 | Deleted article is still there | Build with `hugo --cleanDestinationDir` and upload again, removing old files on the host |
-| RSS links go to `example.org` | Set `baseURL`, then build again |
+| Links or RSS go to the wrong address | Set `baseURL` in `hugo.toml` to the real address, then build again |
 | Links fail when opening `public/index.html` directly | Use `hugo server`; the pages need a web server |
 | Lines run together | Add an empty line between them, or end the first one with `\` |
 | Font looks different | Google Fonts is blocked or unreachable, so the reader's own monospace font is used |
