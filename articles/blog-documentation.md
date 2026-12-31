@@ -60,6 +60,7 @@ Everything is built ahead of time. The web host only sends files, so no program 
 | `archetypes/default.md` | Starting text for `hugo new` |
 | `layouts/baseof.html` | Shared page frame: head, header, RSS link, theme button |
 | `layouts/home.html` | Home page list |
+| `layouts/home.rss.xml` | RSS feed |
 | `layouts/page.html` | Article page |
 | `layouts/404.html` | "Page not found" page |
 | `assets/style.css` | Colors, fonts and spacing |
@@ -79,8 +80,8 @@ browsers contact Google to get it, which lets Google see their IP address. Only 
 page uses are downloaded. If Google can't be reached, the blog uses the reader's own monospace font.
 The font link is in `layouts/baseof.html`.
 
-**RSS** uses Hugo's built-in template. It lists every published article with the beginning of its
-text, not the full text of long articles.
+**RSS** contains the full text of every published article, so people can read it in their RSS reader. The
+template is `layouts/home.rss.xml`.
 
 ## Writing articles
 
